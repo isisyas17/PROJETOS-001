@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tarefas Avançado</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      width: 350px;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px;
+    }
+
+    li {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Lista de Tarefas</h2>
+    <input id="tarefa">
+    <button onclick="add()">+</button>
+    <ul id="lista"></ul>
+  </div>
+
+<script>
+let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+function render() {
+  let lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  tarefas.forEach((t, i) => {
+    let li = document.createElement("li");
+    li.textContent = t;
+
+    let btn = document.createElement("button");
+    btn.textContent = "X";
+    btn.onclick = () => {
+      tarefas.splice(i,1);
+      salvar();
+    };
+
+    li.appendChild(btn);
+    lista.appendChild(li);
+  });
+}
+
+function add() {
+  let val = document.getElementById("tarefa").value;
+  tarefas.push(val);
+  salvar();
+}
+
+function salvar() {
+  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

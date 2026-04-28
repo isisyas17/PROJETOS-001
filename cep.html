@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buscar CEP</title>
+</head>
+
+<body>
+
+<h2>Buscar endereço pelo CEP</h2>
+
+<input id="cep" placeholder="Digite o CEP">
+<button onclick="buscar()">Buscar</button>
+
+<p id="resultado"></p>
+
+<script>
+async function buscar() {
+  let cep = document.getElementById("cep").value;
+
+  let res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+  let dados = await res.json();
+
+  document.getElementById("resultado").textContent =
+    dados.logradouro + " - " + dados.localidade;
+}
+</script>
+
+</body>
+</html>

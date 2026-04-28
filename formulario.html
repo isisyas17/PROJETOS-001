@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cadastro</title>
+</head>
+
+<body>
+
+<h2>Cadastro</h2>
+
+<input id="nome" placeholder="Nome"><br><br>
+<input id="email" placeholder="Email"><br><br>
+<button onclick="validar()">Enviar</button>
+
+<p id="msg"></p>
+
+<script>
+function validar() {
+  let nome = document.getElementById("nome").value;
+  let email = document.getElementById("email").value;
+
+  if(nome === "" || email === "") {
+    document.getElementById("msg").textContent = "Preencha tudo!";
+    return;
+  }
+
+  if(!email.includes("@")) {
+    document.getElementById("msg").textContent = "Email inválido!";
+    return;
+  }
+
+  document.getElementById("msg").textContent = "Cadastro feito!";
+}
+</script>
+
+</body>
+</html>
